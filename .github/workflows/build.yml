@@ -1,0 +1,23 @@
+name: Build ASI
+on: [push]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ilammy/msvc-dev-cmd@v1
+      - run: |
+          echo LIBRARY ScriptHookV.dll > shv.def
+          echo EXPORTS >> shv.def
+          echo scriptWait >> shv.def
+          echo scriptRegister >> shv.def
+          echo scriptUnregister >> shv.def
+          echo nativeInit >> shv.def
+          echo nativePush64 >> shv.def
+          echo nativeCall >> shv.def
+          lib /def:shv.def /out:shv.lib /machine:x64
+          cl /LD /O2 /EHsc ArmyBase.cpp /link shv.lib user32.lib /OUT:ArmyBase.asi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ArmyBase-Mod
+          path: ArmyBase.asi
