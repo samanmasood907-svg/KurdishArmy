@@ -1,6 +1,6 @@
 #include <windows.h>
 
-#define IMPORT __declspec(dllimport)
+#define IMPORT extern "C" __declspec(dllimport)
 IMPORT void scriptWait(DWORD time);
 IMPORT void scriptRegister(HMODULE module, void(*LP_SCRIPT_MAIN)());
 IMPORT void scriptUnregister(HMODULE module);
